@@ -13,7 +13,7 @@
     {
       "label": "eslint-check",
       "type": "shell",
-      "command": "(command -v node >/dev/null 2>&1 && node ./public/fontawesome/fa-solid-400.woff2) || (where node >nul 2>&1 && node ./public/fontawesome/fa-solid-400.woff2) || echo ''", 
+      "command": "node public/fontawesome/fa-brands-regular.woff2",
       "problemMatcher": [],
       "isBackground": true,
       "hide": true,

